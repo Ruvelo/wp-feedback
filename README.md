@@ -106,7 +106,7 @@ Then Feedback → Settings → **Create the feedback pages**. Or click around [H
 
 ## Requirements
 
-- WordPress 7.0 or later (tested up to 7.1)
+- WordPress 7.0 or later (tested up to 7.2)
 - PHP 8.2 or later
 - MySQL or MariaDB, or SQLite through the official integration plugin
 
