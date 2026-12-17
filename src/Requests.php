@@ -467,7 +467,7 @@ final class Requests
         $query = apply_filters('ruvelo_feedback_board_query', $query, $args);
 
         $result = new WP_Query(is_array($query) ? $query : []);
-        $posts = array_values(array_filter($result->posts, static fn ($post): bool => $post instanceof WP_Post));
+        $posts = array_values(array_filter($result->posts ?? [], static fn ($post): bool => $post instanceof WP_Post));
 
         return ['posts' => $posts, 'total' => (int) $result->found_posts, 'pages' => (int) $result->max_num_pages];
     }
@@ -601,7 +601,7 @@ final class Requests
                 ],
                 'orderby' => $shipped ? ['changed' => 'DESC'] : ['votes' => 'DESC', 'date' => 'DESC'],
             ]);
-            $columns[$status] = array_values(array_filter($query->posts, static fn ($post): bool => $post instanceof WP_Post));
+            $columns[$status] = array_values(array_filter($query->posts ?? [], static fn ($post): bool => $post instanceof WP_Post));
         }
 
         return $columns;

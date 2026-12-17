@@ -111,7 +111,7 @@ final class Privacy
     }
 
     /**
-     * @return list<int>
+     * @return list<positive-int>
      */
     private static function guestRequests(string $email): array
     {
@@ -124,7 +124,7 @@ final class Privacy
             'meta_value' => $email, // phpcs:ignore WordPress.DB.SlowDBQuery -- Privacy requests are rare.
         ]);
 
-        return array_values(array_map('intval', $ids));
+        return array_values(array_filter(array_map('intval', $ids), static fn (int $id): bool => $id > 0));
     }
 
     public static function policy(): void
