@@ -138,7 +138,7 @@ final class Changelog
         $query = new WP_Query($args);
 
         return [
-            'posts' => array_values(array_filter($query->posts, static fn ($post): bool => $post instanceof WP_Post)),
+            'posts' => array_values(array_filter($query->posts ?? [], static fn ($post): bool => $post instanceof WP_Post)),
             'total' => (int) $query->found_posts,
             'pages' => (int) $query->max_num_pages,
         ];
